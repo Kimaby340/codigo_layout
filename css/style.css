@@ -1,76 +1,72 @@
 *{
     box-sizing: border-box;
-    margin: 0%;
+    margin: 0;
 }
- 
+
 .container{
     display: grid;
-    grid-template-columns: 200px 1fr 200px;
-    grid-template-rows: 40px 33px 1fr 1fr 40px;
+    grid-template-columns: 1fr;
     grid-template-areas:
-        "header header header"
-        "sidebar menu     aside1"
-        "sidebar content1 aside1"
-        "sidebar content2 aside2"
-        "footer footer footer";
-    height: 100vh;
+        "header"
+        "menu"
+        "sidebar"
+        "content1"
+        "content2"
+        "aside1"
+        "aside2"
+        "footer";
     gap: 10px;
     padding: 10px;
+    min-height: 100vh;
 }
- 
+
 .item{
-    background-color: gray;
     display: flex;
     align-items: center;
-    justify-content:center;
-    font-size: 20px;
-    color: black;
+    justify-content: center;
+    font-size: 18px;
     font-weight: bold;
-}
- 
-.header{
-    grid-area:header;
-    background-color: rgb(150, 246, 246);
     color: white;
 }
 
-.menu{
-    grid-area: menu;
-    background-color: blueviolet;
-    color: white;
-}
- 
-.sidebar{
-    grid-area:sidebar;
-    background-color: rgb(148, 98, 194);
-    color: white;
-}
- 
-.content1{
-    grid-area:content1;
-    background-color: rgb(215, 141, 141);
-}
-.content2{
-    grid-area:content2;
-    background-color: rgb(57, 229, 140);
-}
- 
-.aside1{
-    grid-area: aside1;
-    background-color: rgb(4, 4, 62);
-    color: white;
+/* ÁREAS */
+.header{ grid-area: header; background: rgb(150,246,246); }
+.menu{ grid-area: menu; background: blueviolet; }
+.sidebar{ grid-area: sidebar; background: rgb(148,98,194); }
+.content1{ grid-area: content1; background: rgb(215,141,141); }
+.content2{ grid-area: content2; background: rgb(57,229,140); }
+.aside1{ grid-area: aside1; background: rgb(4,4,62); }
+.aside2{ grid-area: aside2; background: rgb(222,129,222); }
+.footer{ grid-area: footer; background: rgb(64,125,178); }
+
+@media (min-width: 768px){
+    .container{
+        grid-template-columns: 200px 1fr 150px;
+        grid-template-areas:
+            "header header header"
+            "menu menu menu"
+            "sidebar content1 aside1"
+            "sidebar content2 aside2"
+            "footer footer footer";
+    }
 }
 
-.aside2{
-    grid-area: aside2;
-    background-color: rgb(222, 129, 222);
-    color: white;
+@media (min-width: 768px) and (orientation: landscape){
+    .container{
+        grid-template-columns: 200px 1fr 200px;
+        grid-template-areas:
+            "header header header"
+            "sidebar menu aside1"
+            "sidebar content1 aside1"
+            "sidebar content2 aside2"
+            "footer footer footer";
+    }
 }
- 
-.footer{
-    grid-area: footer;
-    background-color: rgb(64, 125, 178);
-    color: white;
+
+@media (min-width: 1200px){
+    .container{
+        grid-template-columns: 250px 1fr 250px;
+        max-width: 1400px;
+        margin: auto;
+    }
 }
- 
- 
